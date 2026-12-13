@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "coloroutline",
+  "version": "${version}",
+  "name": "Color Outline",
+  "description": "Кольорові контури контейнерів, світла та детектор темряви.",
+  "authors": ["Ти"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.coloroutline.ColorOutlineClient"] },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
