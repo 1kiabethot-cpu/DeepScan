@@ -62,6 +62,7 @@ public final class Renderer {
 			(float) (px + x2) + EPS, (float) (py + y2) + EPS, (float) (pz + z2) + EPS, color));
 	}
 
+	/** Хрестик на підлозі там, де можуть спавнитися вороги. */
 	private static void drawDarkMark(MatrixStack.Entry e, VertexConsumer vc, BlockPos p, int color) {
 		float x = p.getX(), y = p.getY() + 0.02f, z = p.getZ();
 		float a = 0.1f, b = 0.9f;

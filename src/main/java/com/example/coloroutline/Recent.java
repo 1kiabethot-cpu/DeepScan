@@ -16,8 +16,9 @@ import net.minecraft.world.World;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/** Запам'ятовує блоки, які ТИ нещодавно поставив або відкрив. */
 public final class Recent {
-	public static final long LIFETIME_TICKS = 20L * 60 * 5;
+	public static final long LIFETIME_TICKS = 20L * 60 * 5; // 5 хвилин
 	public static final Map<BlockPos, Long> entries = new ConcurrentHashMap<>();
 
 	public static ActionResult onUse(PlayerEntity player, World world, Hand hand, BlockHitResult hit) {

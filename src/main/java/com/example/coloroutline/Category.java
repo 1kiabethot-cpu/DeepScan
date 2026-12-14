@@ -1,5 +1,6 @@
 package com.example.coloroutline;
 
+import net.minecraft.block.BedBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.ShulkerBoxBlock;
@@ -17,6 +18,7 @@ public enum Category {
 	DISPENSER("Роздавачі", 4, true),
 	HOPPER("Воронки", 8, true),
 	LIGHT("Світло під землею (факели, світлокамінь)", 2, true),
+	BASE("Ознаки бази (верстак, ліжко, ковадло)", 4, true),
 	RECENT("Недавні дії (мої)", 3, true),
 	DARK("Темні місця (спавн мобів)", 1, false);
 
@@ -47,10 +49,17 @@ public enum Category {
 		BLOCKS.put(Blocks.DISPENSER, DISPENSER);
 		BLOCKS.put(Blocks.DROPPER, DISPENSER);
 		BLOCKS.put(Blocks.HOPPER, HOPPER);
+		BLOCKS.put(Blocks.ENCHANTING_TABLE, BASE);
+		BLOCKS.put(Blocks.BREWING_STAND, BASE);
+		BLOCKS.put(Blocks.BEACON, BASE);
+		BLOCKS.put(Blocks.JUKEBOX, BASE);
+		BLOCKS.put(Blocks.LECTERN, BASE);
 	}
 
+	/** Категорія контейнера (блок-ентіті). Для світла див. Scanner.isLightSource. */
 	public static Category of(Block block) {
 		if (block instanceof ShulkerBoxBlock) return SHULKER;
+		if (block instanceof BedBlock) return BASE;
 		return BLOCKS.get(block);
 	}
 }

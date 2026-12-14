@@ -7,6 +7,7 @@ import net.minecraft.client.render.VertexFormats;
 
 import java.util.OptionalDouble;
 
+/** Шар для ліній без перевірки глибини, тобто видно крізь стіни. */
 public final class OverlayLayers extends RenderPhase {
 	private OverlayLayers() {
 		super("coloroutline", () -> {}, () -> {});

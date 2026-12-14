@@ -14,7 +14,7 @@ public class ColorMenuScreen extends Screen {
 	}
 
 	private int panelHeight() {
-		return 78 + Category.values().length * ROW + SW;
+		return 96 + Category.values().length * ROW + SW;
 	}
 
 	@Override
@@ -22,6 +22,13 @@ public class ColorMenuScreen extends Screen {
 		left = (width - W) / 2;
 		top = Math.max(4, (height - panelHeight()) / 2);
 	}
+
+	private int paletteY() {
+		return top + 24 + Category.values().length * ROW + 18;
+	}
+
+	private int xrayY() { return paletteY() + SW + 6; }
+	private int camY() { return xrayY() + 18; }
 
 	@Override
 	public void render(DrawContext g, int mx, int my, float delta) {
@@ -49,14 +56,21 @@ public class ColorMenuScreen extends Screen {
 			g.fill(x, py, x + SW, py + SW, Palette.COLORS[i]);
 			g.drawBorder(x, py, SW, SW, cats[selected].colorIndex == i ? 0xFFFFFFFF : 0xFF000000);
 		}
-		int xy = py + SW + 6;
+
+		int xy = xrayY();
 		g.fill(left + 8, xy, left + W - 8, xy + 14, 0x44FFFFFF);
 		g.drawText(textRenderer, "Контури крізь стіни: " + (Config.xray ? "УВІМК." : "ВИМК."), left + 12, xy + 3, Config.xray ? 0xFF34C759 : 0xFFFF6B6B, false);
-		g.drawText(textRenderer, "Галочка — вкл/викл, рядок — вибрати, K — закрити", left + 8, xy + 20, 0xFF888888, false);
-	}
 
-	private int paletteY() {
-		return top + 24 + Category.values().length * ROW + 18;
+		int cy = camY();
+		g.fill(left + 8, cy, left + W - 8, cy + 14, 0x44FFFFFF);
+		g.drawText(textRenderer, "Камера крізь блоки: " + (Config.camClip ? "УВІМК." : "ВИМК.") + "  (" + (int) Config.camDistance + ")",
+			left + 12, cy + 3, Config.camClip ? 0xFF34C759 : 0xFFFF6B6B, false);
+		g.fill(left + W - 50, cy + 1, left + W - 30, cy + 13, 0xFF444455);
+		g.fill(left + W - 26, cy + 1, left + W - 10, cy + 13, 0xFF444455);
+		g.drawText(textRenderer, "-", left + W - 42, cy + 3, 0xFFFFFFFF, false);
+		g.drawText(textRenderer, "+", left + W - 20, cy + 3, 0xFFFFFFFF, false);
+
+		g.drawText(textRenderer, "Галочка — вкл/викл, рядок — вибрати, K — закрити", left + 8, cy + 20, 0xFF888888, false);
 	}
 
 	@Override
@@ -71,9 +85,20 @@ public class ColorMenuScreen extends Screen {
 			}
 		}
 		int py = paletteY();
-		int xy = py + SW + 6;
+		int xy = xrayY();
+		int cy = camY();
 		if (my >= xy && my < xy + 14 && mx >= left + 8 && mx < left + W - 8) {
 			Config.xray = !Config.xray;
+			return true;
+		}
+		if (my >= cy && my < cy + 14 && mx >= left + 8 && mx < left + W - 8) {
+			if (mx >= left + W - 50 && mx < left + W - 30) {
+				Config.camDistance = Math.max(1f, Config.camDistance - 1f);
+			} else if (mx >= left + W - 26 && mx < left + W - 10) {
+				Config.camDistance = Math.min(20f, Config.camDistance + 1f);
+			} else {
+				Config.camClip = !Config.camClip;
+			}
 			return true;
 		}
 		if (my >= py && my < py + SW) {
@@ -106,4 +131,4 @@ public class ColorMenuScreen extends Screen {
 	public boolean shouldPause() {
 		return false;
 	}
-          }
+}
